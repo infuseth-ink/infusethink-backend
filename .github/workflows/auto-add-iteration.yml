@@ -1,0 +1,21 @@
+name: Auto Add to Sprint
+
+on:
+  issues:
+    types: [opened]
+  pull_request:
+    types: [opened]
+
+jobs:
+  auto-add-iteration:
+    name: Add to current sprint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: mavi0/auto-add-iteration@master
+        with:
+          owner: infuseth-ink
+          number: 1
+          token: ${{ secrets.PROJECT_PAT }}
+          iteration-field: Sprint
+          new-iteration: current
+          default-status: Todo
