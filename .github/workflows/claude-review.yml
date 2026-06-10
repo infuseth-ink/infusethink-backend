@@ -26,17 +26,27 @@ jobs:
           prompt: |
             REPO: ${{ github.repository }}
             PR NUMBER: ${{ github.event.issue.number }}
-            Please review this pull request. This is a FastAPI + Wireup backend project. Focus on:
+            Please review this pull request. This is a FastAPI + Wireup backend project.
+            Focus on:
             - Correctness: logic bugs, broken edge cases, missing exception handling
-            - FastAPI specifics: correct use of dependency injection, path/query/body parameter types, response models, status codes, and background tasks
-            - Wireup specifics: correct container registration, scoped vs singleton lifetimes, circular dependencies, and proper use of providers
-            - Async: blocking calls in async endpoints, missing await, improper use of asyncio primitives
-            - Data validation: Pydantic model correctness, missing field validators, unsafe use of model_construct bypassing validation
-            - Database: N+1 queries, missing transactions, unsafe raw SQL, improper session lifecycle
-            - Type safety: missing return type annotations, unsafe casts, incorrect Optional/None handling
-            - Security: SQL injection, unvalidated user input, exposed secrets, broken authentication/authorization checks, mass assignment vulnerabilities
+            - FastAPI specifics: correct use of dependency injection, path/query/body
+              parameter types, response models, status codes, and background tasks
+            - Wireup specifics: correct container registration, scoped vs singleton
+              lifetimes, circular dependencies, and proper use of providers
+            - Async: blocking calls in async endpoints, missing await, improper use
+              of asyncio primitives
+            - Data validation: Pydantic model correctness, missing field validators,
+              unsafe use of model_construct bypassing validation
+            - Database: N+1 queries, missing transactions, unsafe raw SQL, improper
+              session lifecycle
+            - Type safety: missing return type annotations, unsafe casts, incorrect
+              Optional/None handling
+            - Security: SQL injection, unvalidated user input, exposed secrets,
+              broken authentication/authorization checks, mass assignment
+              vulnerabilities
             Use `gh pr comment` for top-level feedback.
-            Use `mcp__github_inline_comment__create_inline_comment` (with `confirmed: true`) to highlight specific code issues.
+            Use `mcp__github_inline_comment__create_inline_comment`
+            (with `confirmed: true`) to highlight specific code issues.
             Only post GitHub comments - don't submit review text as messages.
           claude_args: |
             --model claude-sonnet-4-6
